@@ -7,6 +7,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import GuardSync from "./pages/GuardSync";
 import GuardSyncPrivacy from "./pages/GuardSyncPrivacy";
+import GsaConsulting from "./pages/GsaConsulting";
 import NotFound from "./pages/NotFound";
 import { ScrollManager } from "./components/ScrollManager";
 
@@ -32,6 +33,7 @@ export const AppRoutes = () => (
       <Route path="/" element={<Index />} />
       <Route path="/guardsync" element={<GuardSync />} />
       <Route path="/guardsync/privacy" element={<GuardSyncPrivacy />} />
+      <Route path="/gsa-consulting" element={<GsaConsulting />} />
       {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
       <Route path="*" element={<NotFound />} />
     </Routes>

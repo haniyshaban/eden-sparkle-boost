@@ -74,6 +74,29 @@ const pages = [
     ],
   },
   {
+    route: "/gsa-consulting",
+    file: "gsa-consulting/index.html",
+    title: "GSA Schedule Consulting: MAS Offer Support | Eden Labs",
+    description:
+      "We prepare and submit your GSA Multiple Award Schedule (MAS) offer with you: eligibility, SAM.gov and eOffer setup, narratives, pricing and submission.",
+    image: HOME.image,
+    priority: "0.8",
+    data: [
+      organization,
+      {
+        "@type": "Service",
+        "@id": `${SITE}/gsa-consulting/#service`,
+        name: "GSA Schedule application support",
+        serviceType: "GSA Multiple Award Schedule offer preparation",
+        description:
+          "Help preparing and submitting a GSA Multiple Award Schedule offer: eligibility check, SIN selection, registrations, narratives, pricing files and eOffer submission.",
+        url: `${SITE}/gsa-consulting/`,
+        provider: { "@id": organization["@id"] },
+        areaServed: { "@type": "Country", name: "United States" },
+      },
+    ],
+  },
+  {
     route: "/guardsync/privacy",
     file: "guardsync/privacy/index.html",
     title: "GuardSync privacy policy - Eden Labs",
