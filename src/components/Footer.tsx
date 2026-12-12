@@ -23,6 +23,15 @@ export const Footer = () => {
             >
               GuardSync
             </Link>
+            <Link to="/dpdp" className="transition-colors hover:text-paper">
+              DPDP compliance
+            </Link>
+            <Link to="/proposal-writing" className="transition-colors hover:text-paper">
+              Proposal writing
+            </Link>
+            <Link to="/ai-receptionist" className="transition-colors hover:text-paper">
+              AI receptionist
+            </Link>
             <a
               href={LINKEDIN}
               target="_blank"

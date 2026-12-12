@@ -97,6 +97,79 @@ const pages = [
     ],
   },
   {
+    route: "/dpdp",
+    file: "dpdp/index.html",
+    title: "DPDP compliance for small businesses: ready in 7 days | Eden Labs",
+    description:
+      "Get your business ready for India's DPDP Act before 13 May 2027: privacy notice, consent banner, consent records, customer request form and breach plan. Fixed price, sign up online.",
+    image: HOME.image,
+    priority: "0.9",
+    data: [
+      organization,
+      {
+        "@type": "Service",
+        "@id": `${SITE}/dpdp/#service`,
+        name: "DPDP compliance setup for small businesses",
+        serviceType: "DPDP Act 2023 compliance implementation",
+        description:
+          "Setup of a privacy notice, consent banner, consent records, customer data request form and breach plan for small businesses in India, in 7 days.",
+        url: `${SITE}/dpdp/`,
+        provider: { "@id": organization["@id"] },
+        areaServed: { "@type": "Country", name: "India" },
+        offers: [
+          { "@type": "Offer", name: "Starter", price: "19999", priceCurrency: "INR" },
+          { "@type": "Offer", name: "Growth", price: "49999", priceCurrency: "INR" },
+        ],
+      },
+    ],
+  },
+  {
+    route: "/proposal-writing",
+    file: "proposal-writing/index.html",
+    title: "Government proposal writing for small businesses | Eden Labs",
+    description:
+      "Compliant, evaluator-ready responses to federal, state and local RFPs. Bid reviews from $350, full proposals from $3,500, monthly retainers. Upload and pay online.",
+    image: HOME.image,
+    priority: "0.8",
+    data: [
+      organization,
+      {
+        "@type": "Service",
+        "@id": `${SITE}/proposal-writing/#service`,
+        name: "Government proposal writing",
+        serviceType: "RFP and bid response writing",
+        description:
+          "Bid reviews, compliance matrices and full proposal writing for small businesses bidding on federal, state and local government contracts.",
+        url: `${SITE}/proposal-writing/`,
+        provider: { "@id": organization["@id"] },
+        areaServed: { "@type": "Country", name: "United States" },
+      },
+    ],
+  },
+  {
+    route: "/ai-receptionist",
+    file: "ai-receptionist/index.html",
+    title: "AI receptionist for UK small businesses | Eden Labs",
+    description:
+      "An AI receptionist that answers your business phone 24/7, books appointments, answers common questions and texts you a summary. From £249 a month, live in 7 days.",
+    image: HOME.image,
+    priority: "0.8",
+    data: [
+      organization,
+      {
+        "@type": "Service",
+        "@id": `${SITE}/ai-receptionist/#service`,
+        name: "AI receptionist",
+        serviceType: "AI phone answering service",
+        description:
+          "An AI receptionist for UK local businesses that answers calls, books appointments, answers common questions and sends call summaries.",
+        url: `${SITE}/ai-receptionist/`,
+        provider: { "@id": organization["@id"] },
+        areaServed: { "@type": "Country", name: "United Kingdom" },
+      },
+    ],
+  },
+  {
     route: "/guardsync/privacy",
     file: "guardsync/privacy/index.html",
     title: "GuardSync privacy policy - Eden Labs",
