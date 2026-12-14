@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { OfferPage, mailto, type OfferContent } from "@/components/OfferPage";
 import { usePageTitle } from "@/lib/site";
 
@@ -102,7 +103,16 @@ const content: OfferContent = {
   faqs: [
     {
       q: "Does the DPDP Act apply to my small business?",
-      a: "In most cases, yes. It covers businesses that collect personal data of people in India in digital form. We confirm your position when we review your onboarding form.",
+      a: (
+        <>
+          In most cases, yes. It covers businesses that collect personal data of people in India in digital form. We
+          confirm your position when we review your onboarding form. See our{" "}
+          <Link to="/blog/dpdp-compliance-checklist" className="text-link text-ink">
+            DPDP compliance checklist
+          </Link>{" "}
+          for the 10 steps.
+        </>
+      ),
     },
     {
       q: "What changes on 13 May 2027?",

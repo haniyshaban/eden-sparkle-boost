@@ -11,6 +11,7 @@ import GsaConsulting from "./pages/GsaConsulting";
 import DpdpCompliance from "./pages/DpdpCompliance";
 import ProposalWriting from "./pages/ProposalWriting";
 import AiReceptionist from "./pages/AiReceptionist";
+import DpdpChecklist from "./pages/blog/DpdpChecklist";
 import NotFound from "./pages/NotFound";
 import { ScrollManager } from "./components/ScrollManager";
 
@@ -40,6 +41,7 @@ export const AppRoutes = () => (
       <Route path="/dpdp" element={<DpdpCompliance />} />
       <Route path="/proposal-writing" element={<ProposalWriting />} />
       <Route path="/ai-receptionist" element={<AiReceptionist />} />
+      <Route path="/blog/dpdp-compliance-checklist" element={<DpdpChecklist />} />
       {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
       <Route path="*" element={<NotFound />} />
     </Routes>

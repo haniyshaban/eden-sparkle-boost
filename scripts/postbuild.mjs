@@ -170,6 +170,31 @@ const pages = [
     ],
   },
   {
+    route: "/blog/dpdp-compliance-checklist",
+    file: "blog/dpdp-compliance-checklist/index.html",
+    title: "DPDP Compliance Checklist for Small Businesses (2027) | Eden Labs",
+    description:
+      "The DPDP Act's main duties start in May 2027. A plain-language 10-step checklist for Indian small businesses, with penalties and next steps.",
+    image: HOME.image,
+    priority: "0.7",
+    data: [
+      organization,
+      {
+        "@type": "BlogPosting",
+        "@id": `${SITE}/blog/dpdp-compliance-checklist/#article`,
+        headline: "DPDP compliance checklist for small businesses",
+        description:
+          "A plain-language 10-step checklist for Indian small businesses getting ready for the DPDP Act and DPDP Rules 2025.",
+        datePublished: "2026-12-15",
+        url: `${SITE}/blog/dpdp-compliance-checklist/`,
+        image: HOME.image,
+        author: { "@id": organization["@id"] },
+        publisher: { "@id": organization["@id"] },
+        inLanguage: "en-IN",
+      },
+    ],
+  },
+  {
     route: "/guardsync/privacy",
     file: "guardsync/privacy/index.html",
     title: "GuardSync privacy policy - Eden Labs",
