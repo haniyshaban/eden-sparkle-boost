@@ -5,7 +5,7 @@ import {
   FileText,
   KeyRound,
   ListChecks,
-  Phone,
+  Mail,
   Send,
   Tags,
 } from "lucide-react";
@@ -86,11 +86,11 @@ const PageHeader = () => (
         </p>
         <div className="flex items-center gap-6">
           <a
-            href={PHONE_LINK}
+            href={`mailto:${EMAIL}?subject=GSA application`}
             className="hidden items-center gap-2 text-[15px] font-medium text-[#112e51] sm:flex"
           >
-            <Phone className="h-4 w-4" />
-            {PHONE_DISPLAY}
+            <Mail className="h-4 w-4" />
+            {EMAIL}
           </a>
           <a href={CALENDAR_LINK} target="_blank" rel="noreferrer" className={`${BTN_NAVY} h-10 px-4 text-sm`}>
             Book a call
