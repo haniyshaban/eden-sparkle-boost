@@ -18,14 +18,15 @@ const Privacy = () => (
         </tr>
       </thead>
       <tbody>
-        <tr><td>Name, work email, business name, website and what you tell us in the order form or by email</td><td>To reply, give you a price and deliver what you order</td></tr>
+        <tr><td>Name, work email, phone number, business name, website and what you tell us in the order form or by email</td><td>To reply, give you a price and deliver what you order</td></tr>
         <tr><td>Phone number and chosen time, if you book a call</td><td>To hold the call</td></tr>
         <tr><td>Billing details and payment status</td><td>To invoice you and keep the records the law requires. We never see or store card numbers</td></tr>
         <tr><td>Pages visited, rough location and device type, only if you allow analytics</td><td>To count visits and improve the site</td></tr>
         <tr><td>Files and data you share during a project</td><td>To do the work, and for nothing else</td></tr>
       </tbody>
     </table>
-    <p>The free tools work out their answers in your browser. What you type into them is not sent to us.</p>
+    <p>The free tools work out their answers in your browser. What you type into them is not sent to us. A half-finished
+      order form is kept in your own browser until you close the tab.</p>
 
     <h2>Analytics is your choice</h2>
     <p>

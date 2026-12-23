@@ -14,12 +14,8 @@ const DEFAULT: [Purpose, Purpose] = [
 
 export const ConsentDemo = ({ purposes = DEFAULT }: { purposes?: [Purpose, Purpose] }) => {
   const [first, second] = purposes;
-  const [ticks, setTicks] = useState({ orders: true, offers: false });
-  const [log, setLog] = useState<Row[]>([
-    { id: 2, time: "09:44:52", what: second.log, given: false },
-    { id: 1, time: "09:41:30", what: second.log, given: true },
-    { id: 0, time: "09:41:07", what: first.log, given: true },
-  ]);
+  const [ticks, setTicks] = useState({ orders: false, offers: false });
+  const [log, setLog] = useState<Row[]>([]);
 
   const toggle = (key: "orders" | "offers", what: string) => {
     const given = !ticks[key];
@@ -29,7 +25,7 @@ export const ConsentDemo = ({ purposes = DEFAULT }: { purposes?: [Purpose, Purpo
 
   return (
     <div className="text-[15px] leading-snug text-ink">
-      <p className="font-medium">Try it: tick or untick a box</p>
+      <p className="font-medium">Try it: tick a box, then untick it</p>
       <div className="mt-3 space-y-2">
         <label className="choice">
           <input type="checkbox" checked={ticks.orders} onChange={() => toggle("orders", first.log)} />
@@ -43,6 +39,7 @@ export const ConsentDemo = ({ purposes = DEFAULT }: { purposes?: [Purpose, Purpo
       <div className="mt-5 rounded-lg bg-deep px-4 py-3 text-on-deep">
         <p className="text-on-deep/70">Consent record</p>
         <ul aria-live="polite" className="mt-1 min-h-[9rem]">
+          {log.length === 0 && <li className="border-t border-on-deep/15 py-1.5 text-on-deep/70">Nobody has agreed to anything yet.</li>}
           {log.map((r) => (
             <li key={r.id} className="flex items-baseline justify-between gap-3 border-t border-on-deep/15 py-1.5">
               <span className="tabular-nums text-on-deep/70">{r.time}</span>

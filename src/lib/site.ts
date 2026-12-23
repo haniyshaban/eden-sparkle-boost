@@ -9,6 +9,14 @@ export const LEGAL_NAME = "Edengen Labs LLP";
 export const LLPIN = "ADE-3315";
 
 /**
+ * WhatsApp number for orders and questions, digits only with country code (for example 918073953644).
+ * Empty: no WhatsApp buttons appear anywhere.
+ */
+export const WHATSAPP = "";
+
+export const whatsappLink = (text: string) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+
+/**
  * Where the order form is sent.
  * Empty: the form opens the customer's own email app with everything filled in.
  * Set to a form address (for example https://formspree.io/f/xxxx): the form posts straight to it.

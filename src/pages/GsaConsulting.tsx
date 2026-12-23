@@ -126,7 +126,13 @@ const PageFooter = () => (
         Administration or any government agency.
       </p>
     </div>
-    <p className="border-t border-white/10 py-5 text-center text-xs">© {new Date().getFullYear()} Eden Labs</p>
+    <p className="page flex flex-wrap justify-center gap-x-6 gap-y-2 border-t border-white/10 py-5 text-center text-xs">
+      <span>© {new Date().getFullYear()} Edengen Labs LLP, trading as Eden Labs</span>
+      <Link to="/proposal-writing/" className="underline underline-offset-4">Proposal writing</Link>
+      <Link to="/terms/" className="underline underline-offset-4">Terms</Link>
+      <Link to="/privacy/" className="underline underline-offset-4">Privacy</Link>
+      <Link to="/" className="underline underline-offset-4">Eden Labs home</Link>
+    </p>
   </footer>
 );
 
@@ -173,7 +179,7 @@ const GsaConsulting = () => {
               </p>
               <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
                 <Link to={orderLink("gsa")} className={BTN_WHITE}>
-                  Check if you're ready
+                  Get a quote
                 </Link>
                 <a href={CALENDAR_LINK} target="_blank" rel="noreferrer" className="text-link text-[15px]">
                   Book a call
@@ -260,7 +266,7 @@ const GsaConsulting = () => {
           <div className="page flex flex-col items-start justify-between gap-8 py-16 md:flex-row md:items-center">
             <h2 className="font-serif text-3xl tracking-normal md:text-4xl">Ready to apply?</h2>
             <Link to={orderLink("gsa")} className={BTN_WHITE}>
-              Check if you're ready
+              Get a quote
             </Link>
           </div>
         </section>

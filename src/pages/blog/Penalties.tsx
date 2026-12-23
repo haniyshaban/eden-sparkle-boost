@@ -55,8 +55,8 @@ const Penalties = () => (
       <li><strong>Proof:</strong> consent records and a log of requests, so you can show what you did.</li>
     </ol>
     <p>
-      The <Link to="/tools/dpdp-readiness-check/">readiness check</Link> weighs these the same way and tells you which
-      to fix first.
+      The <Link to="/tools/dpdp-readiness-check/">readiness check</Link> follows the same order and tells you which to
+      fix first.
     </p>
   </Article>
 );

@@ -18,7 +18,8 @@ const Terms = () => (
 
     <h2>Payment</h2>
     <p>
-      One-time services are paid before we start unless your quote says otherwise. Monthly plans are paid in advance. If
+      One-time services are paid before we start unless your quote says otherwise. Monthly plans are paid in advance. For
+      the AI receptionist, you pay setup and the first month only once you have tried your line and want to keep it. If
       a payment is late we may pause the work until it arrives.
     </p>
 

@@ -42,7 +42,7 @@ const ConsentManager = () => (
       <li>An unticked box for each purpose, next to a <Link to="/blog/dpdp-privacy-notice-what-to-include/">clear notice</Link></li>
       <li>A record of who agreed, to what wording, and when</li>
       <li>A withdrawal route as easy as the sign-up</li>
-      <li>A process that then stops the use and deletes the data, unless a law says to keep it</li>
+      <li>A process that stops the use, then deletes the data once you no longer have to keep it (the Rules set a minimum of one year for data and logs)</li>
     </ul>
 
     <h2>When it could matter later</h2>

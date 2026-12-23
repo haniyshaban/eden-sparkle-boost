@@ -57,7 +57,7 @@ export const Footer = () => (
       </div>
       <div className="flex flex-col gap-3 border-t border-on-deep/15 py-6 text-sm sm:flex-row sm:justify-between">
         <p>
-          © {new Date().getFullYear()} {LEGAL_NAME}, trading as Eden Labs. LLPIN {LLPIN}.
+          © {new Date().getFullYear()} {LEGAL_NAME}, trading as Eden Labs. Registered in India with limited liability, LLPIN {LLPIN}.
         </p>
         <button
           type="button"

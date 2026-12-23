@@ -10,10 +10,12 @@ const GuardStaffing = () => {
   const [work, setWork] = useState(6);
   const [leave, setLeave] = useState(24);
 
-  const needed = posts * hours * days * 52;
-  const perGuard = (work * 52 - leave) * shift;
+  // Guards are rostered in whole shifts: a 4-hour post still takes one guard's day
+  const shiftsADay = Math.ceil(hours / shift);
+  const needed = posts * shiftsADay * days * 52;
+  const perGuard = work * 52 - leave;
   const exact = needed / perGuard;
-  const guards = Math.ceil(exact - 0.001);
+  const guards = Math.max(posts * shiftsADay, Math.ceil(exact - 0.001));
   const each = exact / posts;
 
   return (
@@ -26,9 +28,12 @@ const GuardStaffing = () => {
         <>
           <h2>How it is worked out</h2>
           <p>
-            Hours to cover in a year, divided by the hours one guard can really work in a year. A guard on 8-hour
-            shifts, 6 days a week, with 24 days of leave and absence works 2,304 hours. A post covered around the clock
-            needs 8,736. So each 24/7 post needs 3.8 guards on the rolls, not 3.
+            Shifts to cover in a year, divided by the shifts one guard can really work in a year. A post covered around
+            the clock in 8-hour shifts needs 1,092. A guard working 6 days a week, with 24 days of leave and absence,
+            works 288. So each 24/7 post needs 3.8 guards on the rolls, not 3.
+          </p>
+          <p>
+            A part shift counts as a whole one, because it still takes a guard's day.
           </p>
           <p>
             The number of guards needed for each post is often called the relief factor. Leave it out of a quote and the

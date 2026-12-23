@@ -7,7 +7,7 @@ import { GUIDES, normalise } from "@/site/pages";
 const CTA = {
   DPDP: { text: "How ready are you? Ten questions, no sign-up.", label: "Check your readiness", to: "/tools/dpdp-readiness-check/", offer: "/dpdp/", offerLabel: "See the DPDP kit" },
   Bids: { text: "Should you bid at all? Score it in two minutes.", label: "Open the scorecard", to: "/tools/bid-no-bid/", offer: "/proposal-writing/", offerLabel: "See proposal writing" },
-  Calls: { text: "Work out your own number with three sliders.", label: "Open the calculator", to: "/tools/missed-call-calculator/", offer: "/ai-receptionist/", offerLabel: "See the AI receptionist" },
+  Calls: { text: "Work out your own number with four sliders.", label: "Open the calculator", to: "/tools/missed-call-calculator/", offer: "/ai-receptionist/", offerLabel: "See the AI receptionist" },
 };
 
 export const formatDate = (iso: string) =>

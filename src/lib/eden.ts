@@ -96,25 +96,3 @@ export const markPath = (strand: number, steps = 90, order = 1) => {
   }
   return `${d}Z`;
 };
-
-/** A single thread that starts knotted on the left and runs straight by the right-hand side */
-export const threadPath = (width: number, height: number, steps = 420) => {
-  const r = random(5);
-  const waves = Array.from({ length: 6 }, (_, i) => ({ f: 3 + i * 2.7, p: r() * 6.28, q: r() * 6.28 }));
-  let d = "";
-  for (let i = 0; i <= steps; i++) {
-    const t = i / steps;
-    const loose = Math.pow(Math.max(0, 1 - t / 0.72), 1.5);
-    let dx = 0;
-    let dy = 0;
-    waves.forEach((w, n) => {
-      const size = 1 / (1 + n * 0.45);
-      dx += Math.sin(t * w.f * 11 + w.p) * size;
-      dy += Math.cos(t * w.f * 12 + w.q) * size;
-    });
-    const x = t * width + dx * loose * width * 0.035;
-    const y = height / 2 + dy * loose * height * 0.2;
-    d += `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`;
-  }
-  return d;
-};

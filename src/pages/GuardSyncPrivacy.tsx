@@ -191,19 +191,17 @@ const sections = [
   {
     id: "legal-bases",
     number: "5",
-    title: "Legal Bases for Processing",
+    title: "Why We Are Allowed to Process Data",
     content: (
       <>
         <p className="text-graphite leading-relaxed mb-4">
-          Depending on your jurisdiction, we may rely on one or more of the
-          following legal bases:
+          In India, under the Digital Personal Data Protection Act, 2023, personal data in GuardSync is processed on these grounds:
         </p>
         <ul className="space-y-2 mb-4">
           {[
-            "Performance of a contract",
-            "Legitimate interests (for example, workforce management and security operations)",
-            "Legal obligation",
-            "Consent (especially where required for biometric processing)",
+            "Consent, including for face verification, given to your employer or to us and as easy to withdraw as to give",
+            "The uses the Act allows without consent, such as purposes of employment",
+            "Duties under other laws, such as wage and attendance records",
           ].map((item) => (
             <li
               key={item}
@@ -215,7 +213,7 @@ const sections = [
           ))}
         </ul>
         <p className="text-graphite leading-relaxed text-sm bg-tint border border-sage/20 rounded-lg px-4 py-3">
-          Organizations using GuardSync are responsible for obtaining any
+          Outside India, the grounds set by local law apply. Organizations using GuardSync are responsible for obtaining any
           employee notices, acknowledgments, or consent required by applicable
           law.
         </p>
@@ -353,6 +351,7 @@ const sections = [
             "Restrict or object to certain processing",
             "Data portability",
             "Withdraw consent where processing is based on consent",
+            "Name someone to use your rights if you die or cannot act yourself",
           ].map((item) => (
             <li
               key={item}
@@ -367,7 +366,9 @@ const sections = [
           Requests should be directed to your employer/organization
           administrator first, or to us using the contact details below where
           appropriate. To ask for your account and personal data to be deleted,
-          email us from the address linked to your account.
+          email us from the address linked to your account. We answer within
+          90 days at most. If you are in India and not satisfied with the answer,
+          you can complain to the Data Protection Board of India.
         </p>
       </>
     ),

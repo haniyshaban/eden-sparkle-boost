@@ -110,3 +110,24 @@ export const Answer = ({ children }: { children: ReactNode }) => (
     {children}
   </div>
 );
+
+/** Shown only on paper: what this is, when it was done and where to redo it */
+export const PrintHeading = ({ title }: { title: string }) => (
+  <p className="print-only mb-4 text-sm">
+    {title}, {new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}. Eden Labs, edenlabs.app/tools
+  </p>
+);
+
+export const PrintAnswers = ({ rows }: { rows: [string, string][] }) => (
+  <div className="print-only mt-6">
+    <p className="font-medium">Your answers</p>
+    <ul className="mt-2 text-sm">
+      {rows.map(([q, a]) => (
+        <li key={q} className="flex justify-between gap-6 border-t py-1.5">
+          <span>{q}</span>
+          <span className="whitespace-nowrap font-medium">{a}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+);

@@ -315,8 +315,31 @@
   }
 }
 
+.print-only {
+  display: none;
+}
+
+/* On paper everything is dark ink on white, whatever colour the panel is on screen */
 @media print {
+  :root {
+    --paper: 0 0% 100%;
+    --deep: 0 0% 100%;
+    --deep-raised: 0 0% 94%;
+    --on-deep: 150 23% 10%;
+    --signal: 150 26% 31%;
+    --mint: 150 26% 31%;
+    --graphite: 0 0% 20%;
+  }
   .no-print {
     display: none !important;
+  }
+  .print-only {
+    display: block;
+  }
+  main .page {
+    padding: 0 !important;
+  }
+  li {
+    break-inside: avoid;
   }
 }

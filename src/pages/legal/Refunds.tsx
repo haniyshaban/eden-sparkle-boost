@@ -15,6 +15,7 @@ const Refunds = () => (
         <tr><td>After we start one-time work</td><td>The part for work not yet done</td></tr>
         <tr><td>We cannot deliver what you ordered</td><td>All of it</td></tr>
         <tr><td>Monthly plans</td><td>Cancel at any time. It runs to the end of the month you have paid for, and we do not charge you again</td></tr>
+        <tr><td>AI receptionist test line</td><td>Nothing to refund. You pay only after you have tried it and want to keep it</td></tr>
         <tr><td>GuardSync pilot</td><td>Nothing to refund. The first 3 weeks are free</td></tr>
       </tbody>
     </table>

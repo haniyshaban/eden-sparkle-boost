@@ -6,9 +6,9 @@ import { STRANDS, markPath } from "@/lib/eden";
 const NotFound = () => (
   <div className="min-h-screen">
     <Header />
-    <main id="main" className="page grid items-center gap-10 pb-24 pt-28 md:grid-cols-2 md:pt-36">
+    <main id="main" className="page grid grid-cols-[minmax(0,1fr)] items-center gap-10 pb-24 pt-28 md:grid-cols-2 md:pt-36">
       <div>
-        <h1 className="heading-xl">This page came loose.</h1>
+        <h1 className="heading-xl">We can't find that page.</h1>
         <p className="mt-5 max-w-md text-lg leading-relaxed text-graphite">The link may be old or mistyped.</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link to="/" className="btn-ink">

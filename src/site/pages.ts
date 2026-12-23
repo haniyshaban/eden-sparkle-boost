@@ -111,7 +111,7 @@ export type Tool = { slug: string; name: string; line: string; description: stri
 export const TOOLS: Tool[] = [
   { slug: "dpdp-readiness-check", name: "DPDP readiness check", line: "Ten questions. See your score and what to fix first.", seo: "Free DPDP Readiness Check for Small Businesses", description: "Answer ten questions and see how ready your business is for India's DPDP Act, with a list of what to fix first. Free, no sign-up." },
   { slug: "privacy-notice-generator", name: "Privacy notice generator", line: "Tick what you collect. Get a DPDP notice to edit.", seo: "Free DPDP Privacy Notice Generator (Rule 3)", description: "Tick the data you collect and why, and get a plain-language DPDP privacy notice covering what Rule 3 asks for. Free, no sign-up." },
-  { slug: "missed-call-calculator", name: "Missed call calculator", line: "Three sliders. See what unanswered calls cost you.", seo: "Missed Call Calculator for UK Small Businesses", description: "Work out what unanswered phone calls cost your business each month and each year, using your own numbers. Free, no sign-up." },
+  { slug: "missed-call-calculator", name: "Missed call calculator", line: "Four sliders. See what unanswered calls really cost.", seo: "Missed Call Calculator for UK Small Businesses", description: "Work out what unanswered phone calls cost your business each month and each year, using your own numbers. Free, no sign-up." },
   { slug: "bid-no-bid", name: "Bid or no-bid scorecard", line: "Eight questions before you spend a week on an RFP.", seo: "Free Bid / No-Bid Scorecard for Government RFPs", description: "Score a government solicitation in two minutes and see whether it is worth bidding, with the risks that matter most. Free, no sign-up." },
   { slug: "guard-calculator", name: "Guard staffing calculator", line: "How many guards a 24/7 post really needs.", seo: "Security Guard Staffing Calculator: 24/7 Post Coverage", description: "Work out how many security guards you need to cover a post, with weekly offs, leave and absence included. Free, no sign-up." },
 ];
@@ -170,7 +170,7 @@ export const pages: PageMeta[] = [
   },
   {
     route: "/dpdp/",
-    title: "DPDP compliance for small businesses: ready in 7 days | Eden Labs",
+    title: "DPDP compliance for small businesses: 7 working days | Eden Labs",
     description:
       "Get your business ready for India's DPDP Act before 13 May 2027: privacy notice, consent banner, consent records, customer request form and breach plan. From ₹19,999.",
     updated: TODAY,
@@ -179,7 +179,7 @@ export const pages: PageMeta[] = [
     crumbs: [home, ["DPDP kit", "/dpdp/"]],
     data: [
       organization,
-      service("/dpdp/", "DPDP compliance setup for small businesses", "DPDP Act 2023 compliance implementation", "Setup of a privacy notice, consent banner, consent records, customer data request form and breach plan for small businesses in India, in 7 working days.", "India", [["Starter", "19999", "INR"], ["Growth", "49999", "INR"], ["Care plan, monthly", "1499", "INR"]]),
+      service("/dpdp/", "DPDP compliance setup for small businesses", "DPDP Act 2023 compliance implementation", "Setup of a privacy notice, consent banner, consent records, customer data request form and breach plan for small businesses in India, in 7 working days.", "India", [["Starter", "19999", "INR"], ["Growth", "49999", "INR"]]),
     ],
   },
   ...INDUSTRIES.map(
@@ -198,10 +198,20 @@ export const pages: PageMeta[] = [
     }),
   ),
   {
+    route: "/dpdp/sample/",
+    title: "Sample DPDP compliance pack: notice, consent and breach plan | Eden Labs",
+    description: "See a finished DPDP pack for a made-up dental clinic: data map, privacy notice, consent form, consent record, request form and breach plan.",
+    updated: TODAY,
+    priority: "0.7",
+    og: "dpdp",
+    crumbs: [home, ["DPDP kit", "/dpdp/"], ["Sample pack", "/dpdp/sample/"]],
+    data: [organization],
+  },
+  {
     route: "/ai-receptionist/",
     title: "AI receptionist for UK small businesses | Eden Labs",
     description:
-      "An AI receptionist that answers your business phone 24/7, books appointments, answers common questions and sends you a summary. From £249 a month, live in 7 days.",
+      "An AI receptionist that answers your business phone day and night, handles common questions and texts you a summary. Ring yours before you pay. From £249 a month.",
     updated: TODAY,
     priority: "0.9",
     og: "receptionist",
@@ -215,15 +225,25 @@ export const pages: PageMeta[] = [
     route: "/proposal-writing/",
     title: "Government proposal writing for small businesses | Eden Labs",
     description:
-      "Compliant, evaluator-ready responses to federal, state and local RFPs. Bid reviews at $350, full proposals from $3,500, monthly retainers. Order online.",
+      "Compliant, evaluator-ready responses to federal, state and local RFPs. Bid reviews at $350, full proposals from $3,500, with a sample to look at first.",
     updated: TODAY,
     priority: "0.9",
     og: "proposals",
     crumbs: [home, ["Proposal writing", "/proposal-writing/"]],
     data: [
       organization,
-      service("/proposal-writing/", "Government proposal writing", "RFP and bid response writing", "Bid reviews, compliance matrices and full proposal writing for small businesses bidding on federal, state and local government contracts.", "United States", [["Bid review", "350", "USD"], ["Monthly retainer", "2500", "USD"]]),
+      service("/proposal-writing/", "Government proposal writing", "RFP and bid response writing", "Bid reviews, compliance matrices and full proposal writing for small businesses bidding on federal, state and local government contracts.", "United States", [["Bid review", "350", "USD"]]),
     ],
+  },
+  {
+    route: "/proposal-writing/sample-review/",
+    title: "Sample RFP bid review: go or no-go, scoring and matrix | Eden Labs",
+    description: "See what a $350 bid review contains: a clear go or no-go, estimated scoring, the compliance matrix, questions for the buyer and risks to price in.",
+    updated: TODAY,
+    priority: "0.7",
+    og: "proposals",
+    crumbs: [home, ["Proposal writing", "/proposal-writing/"], ["Sample review", "/proposal-writing/sample-review/"]],
+    data: [organization],
   },
   {
     route: "/gsa-consulting/",
@@ -285,7 +305,7 @@ export const pages: PageMeta[] = [
   {
     route: "/start/",
     title: "Start an order or a project | Eden Labs",
-    description: "Pick a product or describe your project. No sales call needed: we reply by email within one working day.",
+    description: "Pick a product or describe your project. No sales call: we reply by email within one working day.",
     updated: TODAY,
     priority: "0.6",
     og: "home",
@@ -295,7 +315,7 @@ export const pages: PageMeta[] = [
   {
     route: "/contact/",
     title: "Contact and company details | Eden Labs",
-    description: "How to reach Eden Labs, who runs it and what we do. Eden Labs is the trading name of Edengen Labs LLP.",
+    description: "How to reach Eden Labs, how we work and our company details. Eden Labs is the trading name of Edengen Labs LLP.",
     updated: TODAY,
     priority: "0.5",
     og: "home",

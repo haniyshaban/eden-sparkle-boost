@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Answer, Dial, Question } from "@/components/tools/Controls";
+import { Answer, Dial, PrintAnswers, PrintHeading, Question } from "@/components/tools/Controls";
 import { ToolPage } from "@/components/tools/ToolPage";
 import { track } from "@/lib/consent";
 
@@ -20,9 +20,21 @@ const BidNoBid = () => {
   const count = Object.keys(answers).length;
   const done = count === QUESTIONS.length;
   const score = Math.round(QUESTIONS.reduce((s, q, i) => s + q.weight * (answers[i] === 0 ? 1 : answers[i] === 1 ? 0.5 : 0), 0));
-  const blocked = answers[0] === 2;
+  // Some answers settle it whatever the total says
+  const stop = answers[0] === 2;
+  const checkFirst = answers[0] === 1;
+  const dealBreakers = [1, 4, 7].filter((i) => answers[i] === 2).length; // no past work, no winning price, not worth it
+  const headwinds = [2, 3, 5, 6].filter((i) => answers[i] === 2).length; // late, strong incumbent, no team, no time
   const risks = QUESTIONS.map((q, i) => ({ ...q, a: answers[i] })).filter((q) => q.a > 0).sort((x, y) => y.a * y.weight - x.a * x.weight).slice(0, 4);
-  const call = blocked ? "Don't bid." : score >= 70 ? "Bid." : score >= 50 ? "Bid only if you can fix the risks below." : "Let this one go.";
+  const call = stop
+    ? "Don't bid."
+    : dealBreakers >= 2 || dealBreakers + headwinds >= 3 || score < 50
+      ? "Let this one go."
+      : checkFirst
+        ? "Check the mandatory requirements before anything else."
+        : dealBreakers || headwinds >= 2 || score < 75
+          ? "Bid only if you can fix the risks below."
+          : "Bid.";
 
   const answer = (i: number, v: number) => {
     const next = { ...answers, [i]: v };
@@ -67,6 +79,7 @@ const BidNoBid = () => {
             <Answer>
               {done ? (
                 <>
+                  <PrintHeading title="Bid or no-bid scorecard" />
                   <Dial score={score} label="Fit" />
                   <p className="heading-md mt-5">{call}</p>
                   {risks.length > 0 && (
@@ -79,6 +92,7 @@ const BidNoBid = () => {
                       ))}
                     </ul>
                   )}
+                  <PrintAnswers rows={QUESTIONS.map((q, k) => [q.text, q.options[answers[k]]])} />
                   <button type="button" onClick={() => window.print()} className="btn-outline-deep no-print mt-5 w-full">
                     Print or save as PDF
                   </button>

@@ -165,12 +165,12 @@ const TANGLES = [
 
 const Panel = ({ t }: { t: (typeof TANGLES)[number] }) => (
   <div>
-    <div className="grid overflow-hidden rounded-[1.5rem] sm:grid-cols-2">
-      <figure className="border border-ink/20 border-b-0 p-5 sm:rounded-l-[1.5rem] sm:border-b sm:border-r-0">
+    <div className="grid grid-cols-2 overflow-hidden rounded-[1.5rem]">
+      <figure className="rounded-l-[1.5rem] border border-r-0 border-ink/20 p-3 sm:p-5">
         <figcaption className="text-[15px] text-graphite">Now</figcaption>
         <div className="mt-2">{t.before}</div>
       </figure>
-      <figure className="bg-mint/45 p-5">
+      <figure className="bg-mint/45 p-3 sm:p-5">
         <figcaption className="text-[15px] text-ink">Untangled</figcaption>
         <div className="mt-2">{t.after}</div>
       </figure>
@@ -189,7 +189,7 @@ const Panel = ({ t }: { t: (typeof TANGLES)[number] }) => (
 export const TanglePicker = () => {
   const [pick, setPick] = useState(0);
   return (
-    <div className="mt-10 grid gap-x-14 lg:mt-14 lg:grid-cols-[5fr_7fr]">
+    <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-x-14 lg:mt-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
       <ul className="border-b border-ink/20">
         {TANGLES.map((t, i) => {
           const on = i === pick;
@@ -216,6 +216,7 @@ export const TanglePicker = () => {
       <div className="hidden lg:block" aria-live="polite">
         <Panel t={TANGLES[pick]} />
       </div>
+      <p className="mt-6 text-graphite lg:col-span-2 lg:mt-9">Most projects take 7 to 17 weeks. You get a clear quote before any work starts.</p>
     </div>
   );
 };

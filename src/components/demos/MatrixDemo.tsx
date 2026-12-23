@@ -25,14 +25,11 @@ const ROWS = [
 
 export const MatrixDemo = ({ stack = false }: { stack?: boolean }) => {
   const [active, setActive] = useState<number | null>(null);
-  const [done, setDone] = useState(ROWS.length);
   const timer = useRef(0);
   const ref = useSeenOnce<HTMLDivElement>(() => {
-    setDone(0);
     let n = 0;
     timer.current = window.setInterval(() => {
       setActive(n < ROWS.length ? n : null);
-      setDone(n);
       if (n++ >= ROWS.length) window.clearInterval(timer.current);
     }, 800);
   });
@@ -40,7 +37,6 @@ export const MatrixDemo = ({ stack = false }: { stack?: boolean }) => {
 
   const choose = (n: number) => {
     window.clearInterval(timer.current);
-    setDone(ROWS.length);
     setActive(n);
   };
 
@@ -71,8 +67,8 @@ export const MatrixDemo = ({ stack = false }: { stack?: boolean }) => {
                 aria-pressed={active === i}
                 className={`flex w-full items-center gap-3 py-3.5 text-left transition-colors ${active === i ? "text-ink" : "text-graphite hover:text-ink"}`}
               >
-                <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full transition-colors ${done > i ? "bg-sage text-paper" : "border border-ink/30"}`}>
-                  {done > i && <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" />}
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sage text-paper">
+                  <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" />
                 </span>
                 <span className="flex-1">{r.need}</span>
                 <span className="text-sm">{r.where}</span>

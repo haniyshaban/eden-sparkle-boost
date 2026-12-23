@@ -23,6 +23,10 @@ const MissedCallsUk = () => (
         estimates in the same survey.
       </li>
       <li>
+        <strong>Three in four people</strong> say they try a business three times before giving up (BT, 2,000 adults). So
+        most missed calls are not lost jobs.
+      </li>
+      <li>
         <strong>37% of UK adults</strong> would wait no more than 60 seconds before trying a competitor (YouGov, 2,046
         adults).
       </li>
@@ -40,12 +44,11 @@ const MissedCallsUk = () => (
     <p>You need three numbers:</p>
     <ol>
       <li><strong>Missed calls a week.</strong> Your phone log has them.</li>
-      <li><strong>How many would have become customers.</strong> Ring back 20 missed numbers and count.</li>
-      <li><strong>What a customer is worth.</strong> Your average bill, or a year's spend if they come back.</li>
+      <li><strong>How many you lose for good.</strong> Ring back 20 missed numbers and count who already hired someone else.</li>
+      <li><strong>What you keep from a job.</strong> The bill, less materials, fuel and wages.</li>
     </ol>
     <p>
-      Multiply them, then multiply by 52. A plumber who misses 6 calls a week, would win 2 of them, and earns £140 a
-      job is losing £14,560 a year. The <Link to="/tools/missed-call-calculator/">calculator</Link> does the sum for
+      Multiply them, then multiply by 52. A plumber who misses 6 calls a week, loses 1 of them for good and keeps £60 from a job is losing £3,120 a year. The <Link to="/tools/missed-call-calculator/">calculator</Link> does the sum for
       you.
     </p>
 
@@ -56,7 +59,11 @@ const MissedCallsUk = () => (
       <li><strong>An answering service.</strong> A real person takes a message, usually charged by the call or minute.</li>
       <li><strong>An AI receptionist.</strong> Answers at any hour and can book the job. Check that it says it is AI, and that it can pass urgent calls to you.</li>
     </ol>
-    <p>If one saved job a month covers the cost, it is worth doing. If it does not, stick with the callback list.</p>
+    <p>
+      Compare the yearly cost, setup included, with the profit on the jobs you would really save. Our own cheapest plan is
+      £3,483 in its first year, so that plumber should stick with the callback list. A roofer losing two £3,000 jobs a
+      year should not.
+    </p>
   </Article>
 );
 export default MissedCallsUk;

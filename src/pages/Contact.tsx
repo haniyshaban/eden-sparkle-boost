@@ -3,7 +3,7 @@ import { EdenLines } from "@/components/EdenMark";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { orderLink } from "@/lib/offers";
-import { CALENDAR_LINK, EMAIL, LEGAL_NAME, LINKEDIN, LLPIN, PHONE_DISPLAY, PHONE_LINK } from "@/lib/site";
+import { CALENDAR_LINK, EMAIL, LEGAL_NAME, LINKEDIN, LLPIN, PHONE_DISPLAY, PHONE_LINK, WHATSAPP, whatsappLink } from "@/lib/site";
 
 const Row = ({ term, children }: { term: string; children: React.ReactNode }) => (
   <div className="grid gap-x-8 gap-y-1 border-t border-ink/20 py-5 sm:grid-cols-[12rem_1fr]">
@@ -36,6 +36,11 @@ const Contact = () => (
             <a href={PHONE_LINK} className="text-link">
               {PHONE_DISPLAY}
             </a>
+            {WHATSAPP && (
+              <a href={whatsappLink("Hello Eden Labs, ")} target="_blank" rel="noreferrer" className="text-link ml-6">
+                WhatsApp
+              </a>
+            )}
           </Row>
           <Row term="Calls">
             <a href={CALENDAR_LINK} target="_blank" rel="noreferrer" className="text-link">
@@ -53,11 +58,11 @@ const Contact = () => (
             {LLPIN}.
           </Row>
         </dl>
-        <h2 className="heading-md mt-16">What we do</h2>
+        <h2 className="heading-md mt-16">How we work</h2>
         <p className="mt-4 max-w-xl leading-relaxed text-graphite">
-          We build software and put AI to work for businesses that have outgrown spreadsheets and paper. Some of it is
-          made to order. Some of it, like GuardSync, is ours and ready to use. Either way you get a clear price first,
-          training, and someone to call on after launch.
+          We build software and put AI to work for businesses that have outgrown spreadsheets and paper. We are small on
+          purpose: the person who answers your email is the person who builds the work. You get a clear price first,
+          training, and support after launch.
         </p>
       </div>
       <EdenLines highlight className="hidden w-full self-start text-sage lg:block" />

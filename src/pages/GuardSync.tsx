@@ -89,9 +89,9 @@ const Price = () => {
         <div>
           <Slider deep label="How many guards do you have?" value={guards} display={`${guards}`} min={10} max={500} step={5} onChange={setGuards} />
           <p className="mt-6 text-[clamp(3.6rem,10vw,6.5rem)] font-light leading-[0.95] tracking-[-0.055em] text-signal">{rupees(guards * GUARD_PRICE)}</p>
-          <p className="mt-1 text-lg text-on-deep/75">a month, plus tax</p>
+          <p className="mt-1 text-lg text-on-deep/75">a month, before tax</p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link to={orderLink("guardsync-pilot")} className="btn-signal">
+            <Link to={orderLink("guardsync-pilot", `&guards=${guards}`)} className="btn-signal">
               Start a free 3-week pilot
             </Link>
             <a href={CALENDAR_LINK} target="_blank" rel="noreferrer" className="btn-outline-deep">
@@ -132,7 +132,7 @@ const GuardSync = () => {
 
       <main id="main">
         {/* Hero */}
-        <section className="page grid items-center gap-x-12 gap-y-10 pb-16 pt-28 md:pb-24 md:pt-36 lg:grid-cols-[1fr_1.15fr]">
+        <section className="page grid grid-cols-[minmax(0,1fr)] items-center gap-x-12 gap-y-10 pb-16 pt-28 md:pb-24 md:pt-36 lg:grid-cols-[1fr_1.15fr]">
           <div>
             <p className="flex items-center gap-2.5 text-lg font-medium">
               <img src={`${IMG}/guardsync-mark.svg`} alt="" width={28} height={28} className="h-7 w-7" />

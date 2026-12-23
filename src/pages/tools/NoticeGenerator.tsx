@@ -22,9 +22,12 @@ const NoticeGenerator = () => {
   const [data, setData] = useState<Record<string, string>>({ name: DATA[0].why, email: DATA[1].why });
   const [share, setShare] = useState<string[]>([SHARE[0], SHARE[2]]);
   const [children, setChildren] = useState(false);
+  const [noSale, setNoSale] = useState(false);
+  const [deletes, setDeletes] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const notice = useMemo(() => {
+    const tidy = (text: string) => text.trim().replace(/[.\s]+$/, "");
     const name = f.business.trim() || "[Your business name]";
     const email = f.email.trim() || "[your email address]";
     const lines = [
@@ -33,40 +36,45 @@ const NoticeGenerator = () => {
       `This notice explains what personal data ${name} collects, why, and the choices you have under India's Digital Personal Data Protection Act, 2023.`,
       "",
       "What we collect and why",
-      ...DATA.filter((d) => d.key in data).map((d) => `- ${d.label}: ${data[d.key].trim() || "[say why]"}.`),
+      ...(Object.keys(data).length ? [] : ["[Tick at least one kind of data]"]),
+      ...DATA.filter((d) => d.key in data).map((d) => `- ${d.label}: ${tidy(data[d.key]) || "[say why]"}.`),
       "",
       "What this lets us provide",
-      `${f.service.trim() || "[Describe the product or service, for example: online orders and home delivery]"}.`,
+      `${tidy(f.service) || "[Describe the product or service, for example: online orders and home delivery]"}.`,
       "",
       "Who we share it with",
-      share.length ? `We share only what is needed with: ${share.map((s) => s.toLowerCase()).join(", ")}. We do not sell your personal data.` : "We do not share your personal data with other companies, and we do not sell it.",
+      share.length ? `We share only what is needed with: ${share.map((s) => s.toLowerCase()).join(", ")}.${noSale ? " We do not sell your personal data." : ""}` : `We do not share your personal data with other companies.${noSale ? " We do not sell it." : ""}`,
       "",
       "How long we keep it",
-      `${f.keep.trim() || "[How long]"}. After that we delete it.`,
+      `${tidy(f.keep) || "[How long]"}.${deletes ? " After that we delete it, unless a law requires us to keep it." : ""}`,
       ...(children ? ["", "Children", "We collect data about a person under 18 only with the verifiable consent of a parent or lawful guardian, unless the law allows otherwise."] : []),
       "",
       "Your choices",
-      `You can withdraw your consent at any time, as easily as you gave it: ${f.link.trim() || `email ${email}`}. Withdrawing does not affect what we did before.`,
-      "You can also ask us for a summary of your personal data, ask us to correct, update or delete it, name someone to act for you if you die or cannot act yourself, and raise a complaint.",
+      `Withdraw your consent, make a request or complain on this page: ${f.link.trim() || "[link to your privacy page]"}. You can also email ${email}.`,
+      "Withdrawing is as easy as giving consent, and does not affect what we did before.",
+      "You can ask us for a summary of your personal data, ask us to correct, update or delete it, name someone to act for you if you die or cannot act yourself, and raise a complaint.",
       `Contact: ${f.contact.trim() || "[name or role of the contact person]"}, ${email}. We reply within 90 days at most.`,
       "",
       "Complaints to the Board",
-      "If we do not resolve your complaint, you can complain to the Data Protection Board of India.",
+      "Tell us first and we will try to put it right. If we do not, you can complain to the Data Protection Board of India. The page above explains how.",
     ];
     return lines.join("\n");
-  }, [f, data, share, children]);
+  }, [f, data, share, children, noSale, deletes]);
+  const missing = [...new Set(notice.match(/\[[^\]]+\]/g) ?? [])].map((m) => m.slice(1, -1).toLowerCase());
 
-  const copy = async () => {
-    await navigator.clipboard?.writeText(notice).catch(() => undefined);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 2000);
-    track("tool_complete", { tool: "notice-generator" });
-  };
   const download = () => {
     const url = URL.createObjectURL(new Blob([notice], { type: "text/plain;charset=utf-8" }));
     const a = Object.assign(document.createElement("a"), { href: url, download: "privacy-notice.txt" });
     a.click();
     URL.revokeObjectURL(url);
+    track("tool_complete", { tool: "notice-generator" });
+  };
+
+  const copy = async () => {
+    const ok = await navigator.clipboard.writeText(notice).then(() => true, () => false);
+    if (!ok) return download();
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2000);
     track("tool_complete", { tool: "notice-generator" });
   };
 
@@ -81,16 +89,16 @@ const NoticeGenerator = () => {
     <ToolPage
       slug="privacy-notice-generator"
       title="A DPDP privacy notice in three minutes."
-      intro="Tick what you collect, say why, and copy the notice. It covers what Rule 3 asks for, in language your customers can read."
-      offer={{ text: "A notice is one of six things you need. We set up all of them in 7 working days.", label: "See the DPDP kit", to: "/dpdp/" }}
+      intro="Tick what you collect, say why, and copy the notice. It covers what Rule 3 asks for, in words your customers can read."
+      offer={{ text: "The notice is one of six things in the DPDP kit. From ₹19,999.", label: "See the other five", to: "/dpdp/" }}
       explain={
         <>
           <h2>What the law asks for</h2>
           <p>
             Rule 3 of the DPDP Rules 2025 says the notice must stand on its own, use clear and plain language, and
             include an itemised description of the data, the specific purpose, and the goods or services it makes
-            possible. It must also give a direct link to withdraw consent, use the other rights and complain to the
-            Data Protection Board.
+            possible. It must also link to a page on your site or app where people can withdraw consent, use their rights
+            and find out how to complain to the Data Protection Board.
           </p>
           <p>
             Show it before or at the moment you collect the data. More detail in{" "}
@@ -112,7 +120,7 @@ const NoticeGenerator = () => {
             {field("service", "What you provide", "Dental care and appointment reminders")}
             {field("contact", "Contact person", "Clinic manager")}
             {field("email", "Contact email", "privacy@example.in")}
-            {field("link", "Link to withdraw consent", "https://example.in/my-data")}
+            {field("link", "Link to your privacy page", "https://example.in/privacy")}
             {field("keep", "How long you keep data", "3 years after your last order")}
           </div>
           <fieldset>
@@ -159,10 +167,23 @@ const NoticeGenerator = () => {
               ))}
             </div>
           </fieldset>
-          <label className="choice">
-            <input type="checkbox" checked={children} onChange={() => setChildren(!children)} />
-            We hold data about people under 18
-          </label>
+          <fieldset>
+            <legend className="mb-3 text-lg font-medium">Tick only what is true</legend>
+            <div className="space-y-2">
+              {(
+                [
+                  ["We never sell personal data", noSale, setNoSale],
+                  ["We delete data when that time is up", deletes, setDeletes],
+                  ["We hold data about people under 18", children, setChildren],
+                ] as const
+              ).map(([label, on, set]) => (
+                <label key={label} className="choice">
+                  <input type="checkbox" checked={on} onChange={() => set(!on)} />
+                  {label}
+                </label>
+              ))}
+            </div>
+          </fieldset>
         </div>
         <div>
           <div className="lg:sticky lg:top-24">
@@ -181,11 +202,14 @@ const NoticeGenerator = () => {
                 );
               })}
             </div>
+            {missing.length > 0 && (
+              <p className="no-print mt-5 rounded-lg bg-signal px-4 py-3 text-[15px] leading-snug text-signal-ink">Still to fill in: {missing.join("; ")}.</p>
+            )}
             <div className="no-print mt-5 flex flex-wrap gap-3">
-              <button type="button" onClick={copy} className="btn-ink">
+              <button type="button" onClick={copy} disabled={missing.length > 0} className="btn-ink disabled:opacity-40">
                 {copied ? "Copied" : "Copy the notice"}
               </button>
-              <button type="button" onClick={download} className="btn-outline">
+              <button type="button" onClick={download} disabled={missing.length > 0} className="btn-outline disabled:opacity-40">
                 Download as text
               </button>
             </div>

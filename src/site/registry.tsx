@@ -18,6 +18,8 @@ const loaders: Record<string, () => Promise<Module>> = {
   "/dpdp/schools/": () => import("@/pages/dpdp/Schools"),
   "/dpdp/online-stores/": () => import("@/pages/dpdp/OnlineStores"),
   "/dpdp/saas/": () => import("@/pages/dpdp/Saas"),
+  "/dpdp/sample/": () => import("@/pages/samples/DpdpSample"),
+  "/proposal-writing/sample-review/": () => import("@/pages/samples/BidReviewSample"),
   "/proposal-writing/": () => import("@/pages/ProposalWriting"),
   "/ai-receptionist/": () => import("@/pages/AiReceptionist"),
   "/tools/": () => import("@/pages/tools/Tools"),

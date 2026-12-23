@@ -42,7 +42,7 @@ const steps: { title: string; text: string }[] = [
   },
   {
     title: "Check your vendors and delete old data",
-    text: "Your payment gateway, CRM, cloud host and agencies process data for you, so your contracts with them need security terms. Erase data once its purpose is done, unless a law requires you to keep it.",
+    text: "Your payment gateway, CRM, cloud host and agencies process data for you, so your contracts with them need security terms. Erase data once its purpose is done and any legal minimum has passed. The Rules ask you to keep personal data and processing logs for at least one year.",
   },
 ];
 
@@ -100,8 +100,8 @@ const DpdpChecklist = () => (
 
     <h2>If you would rather not do it yourself</h2>
     <p>
-      The <Link to="/dpdp/">DPDP kit</Link> covers most of this list. You fill in one short form, and we set up the
-      notice, consent, records, request form and breach plan in 7 working days, from ₹19,999.
+      The <Link to="/dpdp/">DPDP kit</Link> covers steps 1 to 7 and step 9: the data map, notice, consent, records, request
+      form and breach plan, from ₹19,999. Security and vendor contracts stay with you, with a checklist in the Growth plan.
     </p>
   </Article>
 );

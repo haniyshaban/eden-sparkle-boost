@@ -1,19 +1,34 @@
 import { IndustryPage, type IndustryContent } from "@/pages/dpdp/shared";
 
+const Roles = () => (
+  <div role="img" aria-label="Diagram: for your own sign-ups you are the data fiduciary, for what customers put in your product you are the data processor" className="leading-snug">
+    <div className="rounded-xl bg-surface p-5">
+      <p className="text-graphite">Someone signs up on your site</p>
+      <p className="mt-1 text-xl font-medium tracking-tight">You are the fiduciary</p>
+      <p className="mt-1.5">You need the notice, the consent and the records.</p>
+    </div>
+    <div className="mx-auto h-7 w-px bg-ink/50" />
+    <div className="rounded-xl bg-deep px-5 py-4 text-center text-lg font-medium text-on-deep">Your product</div>
+    <div className="mx-auto h-7 w-px bg-ink/50" />
+    <div className="rounded-xl bg-signal p-5 text-signal-ink">
+      <p>Your customer adds their customers</p>
+      <p className="mt-1 text-xl font-medium tracking-tight">You are the processor</p>
+      <p className="mt-1.5">You need a contract with security and deletion terms.</p>
+    </div>
+  </div>
+);
+
 const c: IndustryContent = {
-  consent: [
-    { ask: "Email me about my account", log: "Account emails" },
-    { ask: "Email me product news", log: "Product news" },
-  ],
   title: "DPDP for SaaS and startups.",
-  intro: "Bigger customers are about to ask how you handle personal data. Have the answer ready: notices, consent, processor terms and logs, set up in 7 working days.",
+  intro: "Bigger customers are about to ask how you handle personal data. Have the answer ready before the security questionnaire arrives.",
+  picture: <Roles />,
   spotsTitle: "What a buyer's security review will ask",
   spots: [
-    { where: "Are you fiduciary or processor?", fix: "Usually both: fiduciary for your own sign-ups, processor for what customers put in your product. We document each." },
-    { where: "Where is the data-processing contract?", fix: "A template you can send with every order, with security and deletion terms." },
-    { where: "Who can see production data?", fix: "Access by role, encryption or masking, backups, and logs kept for at least one year." },
-    { where: "What happens if you're breached?", fix: "A plan that meets the law: tell people and the Board without delay, full report within 72 hours." },
-    { where: "Can a user be deleted?", fix: "A request form and a process that reaches your backups and vendors." },
+    { where: "Are you fiduciary or processor?", fix: "Usually both. We document which data falls under each.", plan: "Starter" },
+    { where: "What happens if you're breached?", fix: "A plan that meets the law: tell people and the Board without delay, full report within 72 hours.", plan: "Starter" },
+    { where: "Can a user be deleted?", fix: "A request form and process that covers your app, CRM and vendors.", plan: "Growth" },
+    { where: "Where is the data-processing contract?", fix: "A checklist of the terms it needs. Your lawyer signs off the wording.", plan: "Growth" },
+    { where: "Who can see production data?", fix: "Access by role, encryption or masking, backups, and logs kept for at least one year.", plan: "Your side" },
   ],
   watch: {
     title: "Already did GDPR? You're most of the way.",
@@ -32,7 +47,7 @@ const c: IndustryContent = {
     { q: "Our servers are outside India. Is that allowed?", a: "Yes, for now. The Act allows transfers unless the government restricts a country, so your notice should say where data goes." },
     { q: "We only have business users. Does it apply?", a: "Yes. A work email with someone's name in it is personal data." },
   ],
-  closing: "Pass the security review the first time.",
+  closing: "Be ready when the questionnaire lands.",
 };
 
 const Saas = () => <IndustryPage c={c} />;

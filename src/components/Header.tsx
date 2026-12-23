@@ -5,10 +5,10 @@ import { EdenMark } from "@/components/EdenMark";
 import { orderLink } from "@/lib/offers";
 
 export const PRODUCTS = [
+  { name: "DPDP kit", line: "India's data law, in 7 working days", to: "/dpdp/" },
   { name: "GuardSync", line: "Guard management for security companies", to: "/guardsync/" },
-  { name: "AI receptionist", line: "Every business call answered, UK", to: "/ai-receptionist/" },
-  { name: "DPDP kit", line: "India's data law, sorted in 7 days", to: "/dpdp/" },
   { name: "Proposal writing", line: "US government bids, written for you", to: "/proposal-writing/" },
+  { name: "AI receptionist", line: "Business calls answered, UK", to: "/ai-receptionist/" },
   { name: "GSA Schedule", line: "Your MAS offer, prepared with you", to: "/gsa-consulting/" },
 ];
 
@@ -85,11 +85,17 @@ export const Header = ({ onDeep = false, cta = { label: "Start a project", to: o
       <div className="page flex h-16 items-center justify-between gap-4 md:h-[4.5rem]">
         <Link to="/" className="flex items-center gap-2.5" aria-label="Eden Labs home">
           <EdenMark className={`h-9 w-9 ${deep ? "text-mint" : "text-sage"}`} />
-          <span className="text-[17px] font-medium tracking-tight">Eden Labs</span>
+          <span className="whitespace-nowrap text-[17px] font-medium tracking-tight">Eden Labs</span>
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-8 text-[15px] lg:flex">
-          <div ref={panel} className="relative">
+          <div
+            ref={panel}
+            className="relative"
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node)) setProducts(false);
+            }}
+          >
             <button
               type="button"
               aria-expanded={products}
@@ -121,7 +127,7 @@ export const Header = ({ onDeep = false, cta = { label: "Start a project", to: o
         </nav>
 
         <div className="flex items-center gap-2 lg:hidden">
-          <Cta cta={cta} className={`${deep ? "btn-signal" : "btn-ink"} btn-sm`} />
+          <Cta cta={cta} className={`${deep ? "btn-signal" : "btn-ink"} btn-sm whitespace-nowrap max-[359px]:!hidden`} />
           <button
             type="button"
             className="-mr-2 flex h-11 w-11 items-center justify-center"
