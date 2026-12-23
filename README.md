@@ -1,73 +1,40 @@
-# Welcome to your Lovable project
+# edenlabs.app
 
-## Project info
+The Eden Labs website. Every page is written to plain HTML at build time and served from GitHub Pages.
+Pushing to `main` publishes it.
 
-**URL**: https://lovable.dev/projects/f0b85480-c193-49cb-af4e-0140402df0aa
+## Everyday changes
 
-## How can I edit this code?
+| To change | Edit |
+| --- | --- |
+| A price or plan | `src/lib/offers.ts` |
+| Add a payment link to a plan | `pay: "https://..."` on that plan in `src/lib/offers.ts` |
+| Email, phone, calendar link | `src/lib/site.ts` |
+| Send orders to a form service instead of email | `FORM_ENDPOINT` in `src/lib/site.ts` |
+| Colours | the tokens at the top of `src/index.css` |
+| A page's title or description | `src/site/pages.ts` |
 
-There are several ways of editing your application.
+## Add a page
 
-**Use Lovable**
+1. Add it to the list in `src/site/pages.ts` (address, title, description).
+2. Add its component to `src/site/registry.tsx`.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/f0b85480-c193-49cb-af4e-0140402df0aa) and start prompting.
+The build stops with an error if a page is in only one of the two. The sitemap updates itself.
+For a guide or a free tool, add it to `GUIDES` or `TOOLS` in `src/site/pages.ts` and the lists on the site update too.
 
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+## Run it
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+npm install
+npm run dev        # http://localhost:8080
+npm run typecheck
+npm run lint
+npm run build      # writes dist/
+node scripts/og.mjs /path/to/chrome   # redraw link preview pictures
 ```
 
-**Edit a file directly in GitHub**
+## Worth knowing
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/f0b85480-c193-49cb-af4e-0140402df0aa) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+- **The hero drawing** is maths, not a picture: `src/lib/eden.ts` holds the formula for the logo.
+- **Analytics** loads only after a visitor allows it (`src/lib/consent.ts`).
+- **Style:** plain hyphens only, no arrows, no location in the marketing copy.

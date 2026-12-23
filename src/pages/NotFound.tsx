@@ -1,26 +1,31 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
-import { EdenMark } from "@/components/EdenMark";
+import { Link } from "react-router-dom";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { STRANDS, markPath } from "@/lib/eden";
 
-const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
-  }, [location.pathname]);
-
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-6">
-      <div className="text-center">
-        <EdenMark className="mx-auto h-16 w-16 text-sage" />
-        <h1 className="heading-lg mt-8 text-ink">This page doesn't exist.</h1>
-        <p className="mt-4 text-graphite">The link may be old or mistyped.</p>
-        <a href="/" className="btn-ink mt-8">
-          Go to the home page
-        </a>
+const NotFound = () => (
+  <div className="min-h-screen">
+    <Header />
+    <main id="main" className="page grid items-center gap-10 pb-24 pt-28 md:grid-cols-2 md:pt-36">
+      <div>
+        <h1 className="heading-xl">This page came loose.</h1>
+        <p className="mt-5 max-w-md text-lg leading-relaxed text-graphite">The link may be old or mistyped.</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link to="/" className="btn-ink">
+            Go to the home page
+          </Link>
+          <Link to="/tools/" className="btn-outline">
+            Free tools
+          </Link>
+        </div>
       </div>
-    </div>
-  );
-};
-
+      <svg viewBox="-1.1 -1 2.2 2" className="w-full text-sage" fill="none" stroke="currentColor" aria-hidden="true">
+        {Array.from({ length: STRANDS }, (_, i) => (
+          <path key={i} d={markPath(i, 240, 0.3)} strokeWidth="1.1" vectorEffect="non-scaling-stroke" />
+        ))}
+      </svg>
+    </main>
+    <Footer />
+  </div>
+);
 export default NotFound;

@@ -9,11 +9,12 @@ import {
   Send,
   Tags,
 } from "lucide-react";
-import { CALENDAR_LINK, EMAIL, PHONE_DISPLAY, PHONE_LINK, usePageTitle } from "@/lib/site";
+import { Link } from "react-router-dom";
+import { orderLink } from "@/lib/offers";
+import { CALENDAR_LINK, EMAIL, PHONE_DISPLAY, PHONE_LINK } from "@/lib/site";
 
 /*
- * A standalone landing page: it has its own header and footer and does not link
- * back to the main Eden Labs site. Styled with a navy, white and red palette and
+ * A standalone landing page with its own header and footer. Styled with a navy, white and red palette and
  * serif headings for a public-sector feel, without imitating any government site.
  */
 
@@ -54,7 +55,7 @@ const FAQS = [
   },
   {
     q: "Under two years in business?",
-    a: "Possibly, through GSA's Startup Springboard. Its terms are narrow, so we check this first.",
+    a: "Possibly, through GSA's Startup Springboard. Under the current solicitation it usually needs a federal agency to sponsor your offer, so we check this first.",
   },
   {
     q: "How long does it take?",
@@ -62,7 +63,7 @@ const FAQS = [
   },
   {
     q: "What does it cost?",
-    a: "It depends on your scope. We send a quote after the first call.",
+    a: "It depends on your scope. Send us a few details and we reply with a quote.",
   },
 ];
 
@@ -131,22 +132,22 @@ const PageFooter = () => (
 
 /** A simple picture of an offer coming together, drawn in HTML */
 const OfferCard = () => (
-  <div className="mx-auto w-full max-w-sm rounded-md bg-white p-6 text-slate-800 shadow-xl" aria-hidden="true">
+  <div className="mx-auto w-full max-w-sm rounded-[6px] bg-white p-6 text-slate-800 shadow-xl" aria-hidden="true">
     <div className="flex items-center justify-between border-b border-slate-200 pb-4">
       <p className={`${KICKER} text-[#1a4480]`}>MAS offer</p>
-      <span className="rounded-sm bg-[#e7eef7] px-2 py-0.5 text-xs font-medium text-[#1a4480]">4 of 4</span>
+      <span className="rounded-[3px] bg-[#e7eef7] px-2 py-0.5 text-xs font-medium text-[#1a4480]">4 of 4</span>
     </div>
     <ul className="mt-5 space-y-3">
       {OFFER_ITEMS.map((item) => (
         <li key={item} className="flex items-center gap-3">
-          <span className="flex h-6 w-6 items-center justify-center rounded-sm bg-[#1a4480] text-white">
+          <span className="flex h-6 w-6 items-center justify-center rounded-[3px] bg-[#1a4480] text-white">
             <Check className="h-3.5 w-3.5" strokeWidth={3} />
           </span>
           {item}
         </li>
       ))}
     </ul>
-    <div className="mt-6 flex items-center justify-between rounded-sm bg-[#112e51] px-4 py-3 text-white">
+    <div className="mt-6 flex items-center justify-between rounded-[3px] bg-[#112e51] px-4 py-3 text-white">
       <span className="text-sm font-medium">Ready to submit</span>
       <Send className="h-4 w-4" />
     </div>
@@ -154,13 +155,11 @@ const OfferCard = () => (
 );
 
 const GsaConsulting = () => {
-  usePageTitle("GSA Schedule Consulting: MAS Offer Support | Eden Labs");
-
   return (
     <div className="min-h-screen bg-white text-slate-700">
       <PageHeader />
 
-      <main>
+      <main id="main">
         {/* Hero */}
         <section className="bg-[#112e51] text-white">
           <div className="page grid items-center gap-12 py-16 md:py-24 lg:grid-cols-2">
@@ -173,11 +172,11 @@ const GsaConsulting = () => {
                 We prepare and submit your GSA Multiple Award Schedule offer with you.
               </p>
               <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
-                <a href={CALENDAR_LINK} target="_blank" rel="noreferrer" className={BTN_WHITE}>
+                <Link to={orderLink("gsa")} className={BTN_WHITE}>
+                  Check if you're ready
+                </Link>
+                <a href={CALENDAR_LINK} target="_blank" rel="noreferrer" className="text-link text-[15px]">
                   Book a call
-                </a>
-                <a href={`mailto:${EMAIL}?subject=GSA application`} className="text-link text-[15px]">
-                  Email us
                 </a>
               </div>
             </div>
@@ -191,7 +190,7 @@ const GsaConsulting = () => {
           <h2 className={`${H2} mt-3`}>What we handle</h2>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {SERVICES.map(({ icon: Icon, title, desc }) => (
-              <div key={title} className="rounded-md border border-slate-200 border-t-4 border-t-[#1a4480] p-6">
+              <div key={title} className="rounded-[6px] border border-slate-200 border-t-4 border-t-[#1a4480] p-6">
                 <Icon className="h-6 w-6 text-[#1a4480]" strokeWidth={1.75} />
                 <h3 className="mt-4 text-lg font-semibold tracking-normal text-[#112e51]">{title}</h3>
                 <p className="mt-1 text-[15px]">{desc}</p>
@@ -229,7 +228,7 @@ const GsaConsulting = () => {
           </div>
           <ul className="grid content-start gap-3 sm:grid-cols-2">
             {NEEDED.map((item) => (
-              <li key={item} className="flex items-center gap-3 rounded-md border border-slate-200 px-4 py-3.5 text-slate-800">
+              <li key={item} className="flex items-center gap-3 rounded-[6px] border border-slate-200 px-4 py-3.5 text-slate-800">
                 <Check className="h-5 w-5 shrink-0 text-[#1a4480]" strokeWidth={2.5} />
                 {item}
               </li>
@@ -260,9 +259,9 @@ const GsaConsulting = () => {
         <section className="border-t-[3px] border-[#b50909] bg-[#112e51] text-white">
           <div className="page flex flex-col items-start justify-between gap-8 py-16 md:flex-row md:items-center">
             <h2 className="font-serif text-3xl tracking-normal md:text-4xl">Ready to apply?</h2>
-            <a href={CALENDAR_LINK} target="_blank" rel="noreferrer" className={BTN_WHITE}>
-              Book a call
-            </a>
+            <Link to={orderLink("gsa")} className={BTN_WHITE}>
+              Check if you're ready
+            </Link>
           </div>
         </section>
       </main>

@@ -1,79 +1,158 @@
-import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { EdenMark } from "@/components/EdenMark";
-import { CALENDAR_LINK } from "@/lib/site";
+import { orderLink } from "@/lib/offers";
 
-const navItems = [
-  { name: "Services", href: "/#services" },
-  { name: "GuardSync", href: "/guardsync" },
-  { name: "Process", href: "/#process" },
-  { name: "Contact", href: "/#contact" },
+export const PRODUCTS = [
+  { name: "GuardSync", line: "Guard management for security companies", to: "/guardsync/" },
+  { name: "AI receptionist", line: "Every business call answered, UK", to: "/ai-receptionist/" },
+  { name: "DPDP kit", line: "India's data law, sorted in 7 days", to: "/dpdp/" },
+  { name: "Proposal writing", line: "US government bids, written for you", to: "/proposal-writing/" },
+  { name: "GSA Schedule", line: "Your MAS offer, prepared with you", to: "/gsa-consulting/" },
 ];
 
-export const Header = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+const LINKS = [
+  { name: "Custom software", to: "/#custom" },
+  { name: "Free tools", to: "/tools/" },
+  { name: "Guides", to: "/blog/" },
+];
+
+type Props = {
+  /** Sits on the deep green hero until the page is scrolled */
+  onDeep?: boolean;
+  cta?: { label: string; to: string };
+};
+
+const Cta = ({ cta, className }: { cta: { label: string; to: string }; className: string }) =>
+  cta.to.startsWith("#") ? (
+    <a href={cta.to} className={className}>
+      {cta.label}
+    </a>
+  ) : (
+    <Link to={cta.to} className={className}>
+      {cta.label}
+    </Link>
+  );
+
+export const Header = ({ onDeep = false, cta = { label: "Start a project", to: orderLink("custom") } }: Props) => {
+  const [scrolled, setScrolled] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const [products, setProducts] = useState(false);
+  const panel = useRef<HTMLDivElement>(null);
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 12);
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const solid = isScrolled || isMenuOpen;
-  const linkClass = "transition-colors hover:text-ink";
+  // Close menus after moving to another page or section
+  useEffect(() => {
+    setMenu(false);
+    setProducts(false);
+  }, [pathname, hash]);
+
+  useEffect(() => {
+    if (!menu && !products) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setMenu(false);
+      setProducts(false);
+    };
+    const onPress = (e: PointerEvent) => {
+      if (!panel.current?.contains(e.target as Node)) setProducts(false);
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPress);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPress);
+    };
+  }, [menu, products]);
+
+  const deep = onDeep && !scrolled && !menu;
+  const link = deep ? "text-on-deep/80 hover:text-on-deep" : "text-graphite hover:text-ink";
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
-        solid ? "border-line bg-paper/90 backdrop-blur-md" : "border-transparent bg-transparent"
+      className={`no-print fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
+        deep ? "border-transparent bg-deep text-on-deep" : scrolled || menu ? "border-line bg-paper" : "border-transparent bg-paper"
       }`}
     >
-      <div className="page flex h-16 items-center justify-between md:h-20">
+      <div className="page flex h-16 items-center justify-between gap-4 md:h-[4.5rem]">
         <Link to="/" className="flex items-center gap-2.5" aria-label="Eden Labs home">
-          <EdenMark className="h-9 w-9 text-sage" />
-          <span className="text-[17px] font-medium tracking-tight text-ink">Eden Labs</span>
+          <EdenMark className={`h-9 w-9 ${deep ? "text-mint" : "text-sage"}`} />
+          <span className="text-[17px] font-medium tracking-tight">Eden Labs</span>
         </Link>
 
-        <nav className="hidden items-center gap-9 text-[15px] text-graphite md:flex">
-          {navItems.map((item) => (
-            <Link key={item.name} to={item.href} className={linkClass}>
-              {item.name}
+        <nav aria-label="Main" className="hidden items-center gap-8 text-[15px] lg:flex">
+          <div ref={panel} className="relative">
+            <button
+              type="button"
+              aria-expanded={products}
+              onClick={() => setProducts(!products)}
+              className={`flex items-center gap-1.5 transition-colors ${link}`}
+            >
+              Products
+              <ChevronDown className={`h-4 w-4 transition-transform ${products ? "rotate-180" : ""}`} aria-hidden="true" />
+            </button>
+            {products && (
+              <ul className="absolute left-1/2 top-[calc(100%+1.1rem)] w-[22rem] -translate-x-1/2 rounded-2xl border border-line bg-surface p-2 text-ink shadow-[0_24px_60px_-20px_hsl(var(--deep)/0.45)]">
+                {PRODUCTS.map((p) => (
+                  <li key={p.to}>
+                    <Link to={p.to} className="block rounded-xl px-4 py-3 transition-colors hover:bg-tint">
+                      <span className="block font-medium">{p.name}</span>
+                      <span className="block text-sm text-graphite">{p.line}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          {LINKS.map((l) => (
+            <Link key={l.to} to={l.to} className={`transition-colors ${link}`}>
+              {l.name}
             </Link>
           ))}
-          <a href={CALENDAR_LINK} target="_blank" rel="noreferrer" className="btn-ink btn-sm">
-            Book a call
-          </a>
+          <Cta cta={cta} className={`${deep ? "btn-signal" : "btn-ink"} btn-sm`} />
         </nav>
 
-        <button
-          type="button"
-          className="-mr-2 p-2 text-ink md:hidden"
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-          aria-expanded={isMenuOpen}
-          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-        >
-          {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
+        <div className="flex items-center gap-2 lg:hidden">
+          <Cta cta={cta} className={`${deep ? "btn-signal" : "btn-ink"} btn-sm`} />
+          <button
+            type="button"
+            className="-mr-2 flex h-11 w-11 items-center justify-center"
+            onClick={() => setMenu(!menu)}
+            aria-expanded={menu}
+            aria-label={menu ? "Close menu" : "Open menu"}
+          >
+            {menu ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        </div>
       </div>
 
-      {isMenuOpen && (
-        <nav className="page flex flex-col pb-6 md:hidden">
-          {navItems.map((item) => (
-            <Link
-              key={item.name}
-              to={item.href}
-              className="border-b border-line py-3 text-lg text-ink"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              {item.name}
-            </Link>
-          ))}
-          <a href={CALENDAR_LINK} target="_blank" rel="noreferrer" className="btn-ink mt-6">
-            Book a call
-          </a>
+      {menu && (
+        <nav aria-label="Main" className="page max-h-[calc(100dvh-4rem)] overflow-y-auto pb-8 lg:hidden">
+          <ul>
+            {PRODUCTS.map((p) => (
+              <li key={p.to} className="border-t border-line">
+                <Link to={p.to} className="block py-3.5">
+                  <span className="block text-lg font-medium text-ink">{p.name}</span>
+                  <span className="block text-[15px] text-graphite">{p.line}</span>
+                </Link>
+              </li>
+            ))}
+            {[...LINKS, { name: "Contact", to: "/contact/" }].map((l) => (
+              <li key={l.to} className="border-t border-line">
+                <Link to={l.to} className="block py-3.5 text-lg text-ink">
+                  {l.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </nav>
       )}
     </header>

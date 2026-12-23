@@ -65,6 +65,14 @@ const FeatureTabs = ({
   <div
     role="tablist"
     aria-label={label}
+    onKeyDown={(e) => {
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const next = (index + step + screens.length) % screens.length;
+      onSelect(next);
+      (e.currentTarget.children[next] as HTMLElement).focus();
+    }}
     className={layout === "row" ? "grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4" : "grid"}
   >
     {screens.map((s, i) => {
@@ -75,6 +83,7 @@ const FeatureTabs = ({
           type="button"
           role="tab"
           aria-selected={active}
+          tabIndex={active ? 0 : -1}
           onClick={() => onSelect(i)}
           className={`group relative border-t border-line py-5 text-left transition-colors ${
             active ? "text-ink" : "text-graphite hover:text-ink"
@@ -122,6 +131,8 @@ const Stack = ({
       <img
         key={s.src}
         src={s.src}
+        srcSet={`${s.src.replace(".webp", width > height ? "-1100.webp 1100w" : "-520.webp 520w")}, ${s.src} ${width}w`}
+        sizes={width > height ? "(min-width: 1280px) 75rem, 94vw" : "17rem"}
         alt={`${alt}: ${s.title}`}
         aria-hidden={i !== index}
         loading="lazy"
@@ -209,7 +220,7 @@ export const WebShowcase = ({
   const active = screens[index];
 
   return (
-    <div ref={ref}>
+    <div ref={ref} className="flex flex-col-reverse gap-6 sm:flex-col">
       <FeatureTabs
         screens={screens}
         index={index}
@@ -218,7 +229,7 @@ export const WebShowcase = ({
         layout="row"
         label={`${windowTitle} screens`}
       />
-      <div className="mt-6">
+      <div>
         <MacWindow title={windowTitle}>
           <button
             type="button"

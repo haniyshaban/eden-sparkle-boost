@@ -1,61 +1,46 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import type { ReactNode } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Index from "./pages/Index";
-import GuardSync from "./pages/GuardSync";
-import GuardSyncPrivacy from "./pages/GuardSyncPrivacy";
-import GsaConsulting from "./pages/GsaConsulting";
-import DpdpCompliance from "./pages/DpdpCompliance";
-import ProposalWriting from "./pages/ProposalWriting";
-import AiReceptionist from "./pages/AiReceptionist";
-import DpdpChecklist from "./pages/blog/DpdpChecklist";
-import NotFound from "./pages/NotFound";
-import { ScrollManager } from "./components/ScrollManager";
+import { useEffect } from "react";
+import { BrowserRouter, MemoryRouter, useLocation } from "react-router-dom";
+import { ConsentBanner } from "@/components/ConsentBanner";
+import { ScrollManager } from "@/components/ScrollManager";
+import { PaletteSwitcher } from "@/components/PaletteSwitcher";
+import { findPage } from "@/site/pages";
+import { RoutePage, routeFor } from "@/site/registry";
 
-const queryClient = new QueryClient();
+/** Everything on screen. Used by the browser app below and by the build-time renderer. */
+export const Site = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    document.title = findPage(pathname)?.title ?? "Page not found | Eden Labs";
+  }, [pathname]);
 
-const Providers = ({ children }: { children: ReactNode }) => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <div className="font-inter">
-        <Toaster />
-        <Sonner />
-        {children}
-      </div>
-    </TooltipProvider>
-  </QueryClientProvider>
-);
+  return (
+    <>
+      <a
+        href="#main"
+        className="sr-only z-[100] rounded-full bg-signal px-5 py-3 font-medium text-signal-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+      >
+        Skip to content
+      </a>
+      <ScrollManager />
+      <RoutePage route={routeFor(pathname)} />
+      <ConsentBanner />
+      {import.meta.env.MODE === "preview" && <PaletteSwitcher />}
+    </>
+  );
+};
 
-/** The pages. Used by the browser app below and by the build-time renderer (entry-server.tsx). */
-export const AppRoutes = () => (
-  <>
-    <ScrollManager />
-    <Routes>
-      <Route path="/" element={<Index />} />
-      <Route path="/guardsync" element={<GuardSync />} />
-      <Route path="/guardsync/privacy" element={<GuardSyncPrivacy />} />
-      <Route path="/gsa-consulting" element={<GsaConsulting />} />
-      <Route path="/dpdp" element={<DpdpCompliance />} />
-      <Route path="/proposal-writing" element={<ProposalWriting />} />
-      <Route path="/ai-receptionist" element={<AiReceptionist />} />
-      <Route path="/blog/dpdp-compliance-checklist" element={<DpdpChecklist />} />
-      {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-      <Route path="*" element={<NotFound />} />
-    </Routes>
-  </>
-);
+const future = { v7_startTransition: true, v7_relativeSplatPath: true };
 
-export const AppShell = Providers;
-
-const App = () => (
-  <Providers>
-    <BrowserRouter>
-      <AppRoutes />
+// The preview build runs inside a frame at an address of its own, so it keeps the route in memory
+const App = () =>
+  import.meta.env.MODE === "preview" ? (
+    <MemoryRouter future={future}>
+      <Site />
+    </MemoryRouter>
+  ) : (
+    <BrowserRouter future={future}>
+      <Site />
     </BrowserRouter>
-  </Providers>
-);
+  );
 
 export default App;
