@@ -4,12 +4,11 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { EdenMark } from "@/components/EdenMark";
 import { orderLink } from "@/lib/offers";
 
+/** Shown in the menu, the footer and on the home page. Proposal writing and GSA are landing pages only, left out on purpose. */
 export const PRODUCTS = [
   { name: "DPDP kit", line: "India's data law, in 7 working days", to: "/dpdp/" },
   { name: "GuardSync", line: "Guard management for security companies", to: "/guardsync/" },
-  { name: "Proposal writing", line: "US government bids, written for you", to: "/proposal-writing/" },
   { name: "AI receptionist", line: "Business calls answered, UK", to: "/ai-receptionist/" },
-  { name: "GSA Schedule", line: "Your MAS offer, prepared with you", to: "/gsa-consulting/" },
 ];
 
 const SERVICES = { name: "Services", to: "/#services" };
