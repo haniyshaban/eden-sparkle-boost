@@ -24,5 +24,8 @@ export default {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // Words beside the picture: wide windows, and phones held sideways
+    ({ addVariant }) => addVariant("beside", ["@media (min-width: 1024px)", "@media (min-width: 640px) and (max-height: 520px)"]),
+  ],
 } satisfies Config;

@@ -13,7 +13,7 @@ const font = (sub) => readFileSync(dir + readdirSync(dir).find((f) => f === `han
 const face = ["latin", "latin-ext"].map((s) => `@font-face{font-family:H;font-weight:100 900;src:url(data:font/woff2;base64,${font(s)})${s === "latin" ? "" : ";unicode-range:U+0100-02BA,U+20A0-20C0"}}`).join("");
 
 const CARDS = {
-  home: ["Your business, untangled.", "Custom software, AI and ready-made tools"],
+  home: ["Your business, untangled.", "Software, AI and connected systems"],
   guardsync: ["Know where every guard is.", "GuardSync, ₹25 per guard a month"],
   dpdp: ["DPDP-ready in 7 working days.", "Fixed price, from ₹19,999"],
   receptionist: ["Someone always picks up.", "AI receptionist, from £249 a month"],

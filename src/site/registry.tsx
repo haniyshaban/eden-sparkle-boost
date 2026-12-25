@@ -10,6 +10,7 @@ type Module = { default: ComponentType };
 
 const loaders: Record<string, () => Promise<Module>> = {
   "/": () => import("@/pages/Index"),
+  "/custom-software/": () => import("@/pages/CustomSoftware"),
   "/guardsync/": () => import("@/pages/GuardSync"),
   "/guardsync/privacy/": () => import("@/pages/GuardSyncPrivacy"),
   "/gsa-consulting/": () => import("@/pages/GsaConsulting"),

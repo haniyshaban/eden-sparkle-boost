@@ -27,7 +27,7 @@ export const ConsentBanner = () => {
   return (
     <section
       aria-label="Analytics choice"
-      className={`no-print fixed inset-x-3 z-[60] ${import.meta.env.MODE === "preview" ? "bottom-16" : "bottom-3"} rounded-2xl border border-ink/15 bg-surface p-4 text-[15px] leading-snug text-graphite shadow-[0_18px_50px_-12px_hsl(var(--deep)/0.35)] sm:left-auto sm:right-5 sm:w-[25rem] sm:p-5`}
+      className={`no-print fixed inset-x-3 z-[60] bottom-3 rounded-2xl border border-ink/15 bg-surface p-4 text-[15px] leading-snug text-graphite shadow-[0_18px_50px_-12px_hsl(var(--deep)/0.35)] sm:left-auto sm:right-5 sm:w-[25rem] sm:p-5`}
     >
       <p>
         Can we count this visit with Google Analytics? Nothing loads unless you say yes.{" "}

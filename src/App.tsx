@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { BrowserRouter, MemoryRouter, useLocation } from "react-router-dom";
 import { ConsentBanner } from "@/components/ConsentBanner";
 import { ScrollManager } from "@/components/ScrollManager";
-import { PaletteSwitcher } from "@/components/PaletteSwitcher";
 import { findPage } from "@/site/pages";
 import { RoutePage, routeFor } from "@/site/registry";
 
@@ -24,7 +23,6 @@ export const Site = () => {
       <ScrollManager />
       <RoutePage route={routeFor(pathname)} />
       <ConsentBanner />
-      {import.meta.env.MODE === "preview" && <PaletteSwitcher />}
     </>
   );
 };

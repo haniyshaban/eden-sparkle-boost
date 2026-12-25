@@ -22,7 +22,7 @@ export type PageMeta = {
   noindex?: boolean;
 };
 
-const TODAY = "2026-12-23";
+const TODAY = "2026-12-25";
 const ORG = `${SITE}/#organization`;
 
 export const organization = {
@@ -130,9 +130,9 @@ const home: [string, string] = ["Eden Labs", "/"];
 export const pages: PageMeta[] = [
   {
     route: "/",
-    title: "Eden Labs - Custom software, AI and ready-made business tools",
+    title: "Eden Labs - Custom software, AI and connected systems",
     description:
-      "Eden Labs replaces scattered spreadsheets, paper and copy-paste with software and AI that fit how you work. Custom builds, plus ready-made products with fixed prices.",
+      "Eden Labs builds custom software, websites and AI, and connects the systems, apps and hardware you already have into one platform made for your business.",
     updated: TODAY,
     priority: "1.0",
     og: "home",
@@ -140,6 +140,16 @@ export const pages: PageMeta[] = [
       organization,
       { "@type": "WebSite", "@id": `${SITE}/#website`, name: "Eden Labs", url: `${SITE}/`, publisher: { "@id": ORG } },
     ],
+  },
+  {
+    route: "/custom-software/",
+    title: "Custom software: five problems, before and after | Eden Labs",
+    description: "See what custom software changes: spreadsheets, retyped documents, tools that don't talk to each other and paper forms, drawn before and after.",
+    updated: TODAY,
+    priority: "0.8",
+    og: "home",
+    crumbs: [home, ["Custom software", "/custom-software/"]],
+    data: [organization, service("/custom-software/", "Custom software development", "Custom software development", "Custom software, AI deployment, system integration and websites built around how a business works.", "India")],
   },
   {
     route: "/guardsync/",

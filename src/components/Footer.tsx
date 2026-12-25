@@ -45,6 +45,8 @@ export const Footer = () => (
         <Column
           title="Company"
           links={[
+            { name: "Services", to: "/#services" },
+            { name: "Custom software", to: "/custom-software/" },
             { name: "Start a project", to: "/start/" },
             { name: "Guides", to: "/blog/" },
             { name: "Contact", to: "/contact/" },

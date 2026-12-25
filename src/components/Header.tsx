@@ -12,8 +12,8 @@ export const PRODUCTS = [
   { name: "GSA Schedule", line: "Your MAS offer, prepared with you", to: "/gsa-consulting/" },
 ];
 
+const SERVICES = { name: "Services", to: "/#services" };
 const LINKS = [
-  { name: "Custom software", to: "/#custom" },
   { name: "Free tools", to: "/tools/" },
   { name: "Guides", to: "/blog/" },
 ];
@@ -89,6 +89,9 @@ export const Header = ({ onDeep = false, cta = { label: "Start a project", to: o
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-8 text-[15px] lg:flex">
+          <Link to={SERVICES.to} className={`transition-colors ${link}`}>
+            {SERVICES.name}
+          </Link>
           <div
             ref={panel}
             className="relative"
@@ -143,6 +146,12 @@ export const Header = ({ onDeep = false, cta = { label: "Start a project", to: o
       {menu && (
         <nav aria-label="Main" className="page max-h-[calc(100dvh-4rem)] overflow-y-auto pb-8 lg:hidden">
           <ul>
+            <li className="border-t border-line">
+              <Link to={SERVICES.to} className="block py-3.5">
+                <span className="block text-lg font-medium text-ink">{SERVICES.name}</span>
+                <span className="block text-[15px] text-graphite">Software, AI, connected systems and advice</span>
+              </Link>
+            </li>
             {PRODUCTS.map((p) => (
               <li key={p.to} className="border-t border-line">
                 <Link to={p.to} className="block py-3.5">
