@@ -51,23 +51,6 @@ const ease = (x: number) => {
 
 const own = (strand: number, order: number) => ease(order * 1.45 - (strand / (STRANDS - 1)) * 0.45);
 
-/**
- * Both shapes of every strand, worked out once. Moving between them is then only a blend
- * of two lists of points, which keeps the animation light on phones.
- */
-export const makeStrands = (steps: number) => {
-  const list = (strand: number, order: number) =>
-    Float32Array.from({ length: (steps + 1) * 2 }, (_, i) => pointOn(strand, (i >> 1) / steps, order)[i & 1]);
-  const shapes = Array.from({ length: STRANDS }, (_, i) => [list(i, 0), list(i, 1)]);
-  return (strand: number, order: number, visit: (x: number, y: number, first: boolean) => void) => {
-    const [from, to] = shapes[strand];
-    const mix = own(strand, order);
-    for (let i = 0; i < from.length; i += 2) {
-      visit(from[i] + (to[i] - from[i]) * mix, from[i + 1] + (to[i + 1] - from[i + 1]) * mix, i === 0);
-    }
-  };
-};
-
 /** One point on a strand. `turn` is 0 to 1 around the loop, `order` is 0 (tangled) to 1 (the mark). */
 export const pointOn = (strand: number, turn: number, order: number): Complex => {
   const mix = own(strand, order);

@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
 import { ContactBand } from "@/components/ContactBand";
+import { EdenLines } from "@/components/EdenMark";
 import { Footer } from "@/components/Footer";
 import { Header, PRODUCTS } from "@/components/Header";
 import { Connect } from "@/components/iso/Connect";
 import { Services } from "@/components/iso/Services";
-import { Untangle } from "@/components/Untangle";
 import { orderLink } from "@/lib/offers";
 
 /*
@@ -31,7 +31,7 @@ const Index = () => (
               </a>
             </div>
           </div>
-          <Untangle />
+          <EdenLines highlight className="mx-auto w-full max-w-[19rem] text-mint sm:max-w-md lg:max-w-[36rem]" />
         </div>
       </section>
 

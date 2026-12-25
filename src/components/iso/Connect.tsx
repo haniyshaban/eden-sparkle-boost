@@ -4,9 +4,8 @@ import { useScrollProgress } from "@/lib/useScrollProgress";
 import { Box, Drum, Face, Flat, Ink, iso, line, part, rect, type Point } from "@/components/iso/kit";
 
 /*
- * Eight separate things a business runs on, each on its own island with loose cables between them.
- * Scrolling slides them together into one board, lights the wiring, and lifts the finished
- * product out of the middle. The visitor then chooses what shape that product takes.
+ * Eight separate things a business runs on, each on its own island.
+ * Scrolling slides them together into one board and lifts the finished product out of the middle. The visitor then chooses what shape that product takes.
  */
 
 const T = 100; // one tile
@@ -133,35 +132,6 @@ const THINGS: Thing[] = [
   { name: "Cameras", at: [1, 1], wide: [2.81, 1.49], tall: [3.00, 3.00], art: <Camera /> },
 ];
 
-/* ───────────── cables ───────────── */
-
-const N = 72;
-/** A loose cable from one island to another, looping about on the floor */
-const loose = (from: [number, number], to: [number, number], k: number): Point[] =>
-  Array.from({ length: N + 1 }, (_, i) => {
-    const t = i / N;
-    const sag = Math.sin(Math.PI * t);
-    const s = k * 2.4;
-    return [
-      (from[0] + (to[0] - from[0]) * t) * T + sag * (95 * Math.sin(t * 9 + s) + 46 * Math.sin(t * 17 + s * 2)),
-      (from[1] + (to[1] - from[1]) * t) * T + sag * (95 * Math.cos(t * 8 + s * 1.3) + 46 * Math.cos(t * 19 + s)),
-    ];
-  });
-/** The same cable once it is wired in: square to the board, into the middle */
-const wired = ([i, j]: [number, number]): Point[] => {
-  const pts: Point[] = i && j ? [[i * 72, j * 72], [i * 72, j * 20], [i * 16, j * 20]] : [[i * 100, j * 100], [i * 60, j * 60], [i * 16, j * 16]];
-  const lens = [0, 1].map((n) => Math.hypot(pts[n + 1][0] - pts[n][0], pts[n + 1][1] - pts[n][1]));
-  return Array.from({ length: N + 1 }, (_, n) => {
-    let d = (n / N) * (lens[0] + lens[1]);
-    const s = d > lens[0] ? 1 : 0;
-    if (s) d -= lens[0];
-    const t = d / lens[s];
-    return [pts[s][0] + (pts[s + 1][0] - pts[s][0]) * t, pts[s][1] + (pts[s + 1][1] - pts[s][1]) * t];
-  });
-};
-const TIDY = THINGS.map((t) => wired(t.at));
-const LOOSE = (["wide", "tall"] as const).map((form) => THINGS.map((t, k) => loose(t[form], THINGS[(k * 3 + 4) % 8][form], k)));
-
 /* ───────────── what it becomes ───────────── */
 
 /** A floating sheet, with artwork laid on it. Its middle is at 0, 0. */
@@ -268,12 +238,10 @@ export const Connect = () => {
   const plates = useRef<(SVGGElement | null)[]>([]);
   const things = useRef<(SVGGElement | null)[]>([]);
   const names = useRef<(SVGTextElement | null)[]>([]);
-  const cables = useRef<(SVGPathElement | null)[]>([]);
   const view = useRef<SVGGElement>(null);
   const core = useRef<SVGGElement>(null);
   const corePlate = useRef<SVGGElement>(null);
   const lift = useRef<SVGGElement>(null);
-  const posts = useRef<SVGPathElement>(null);
   const [stage, setStage] = useState(2);
   const [pick, setPick] = useState(0);
 
@@ -285,7 +253,6 @@ export const Connect = () => {
     if (el.getAttribute("viewBox") !== box) el.setAttribute("viewBox", box);
     const near = part(p, 0.3, 0.82); // move closer as the pieces come together
     view.current?.setAttribute("transform", `translate(0 ${(near * (tall ? 118 : 88)).toFixed(1)}) scale(${(1 + 0.2 * near).toFixed(3)})`);
-    const mess = LOOSE[tall ? 1 : 0];
 
     THINGS.forEach((t, k) => {
       const m = part(p, 0.08 + k * 0.03, 0.42 + k * 0.03);
@@ -299,13 +266,7 @@ export const Connect = () => {
       things.current[k]?.classList.toggle("iso-off", off);
       names.current[k]?.setAttribute("transform", move);
       names.current[k]?.setAttribute("opacity", (1 - part(m, 0.05, 0.4)).toFixed(2));
-
-      const c = part(p, 0.12 + k * 0.03, 0.56 + k * 0.02);
-      const pts = mess[k].map(([a, b], i) => iso(a + (TIDY[k][i][0] - a) * c, b + (TIDY[k][i][1] - b) * c, PLATE * c));
-      cables.current[k]?.setAttribute("d", line(pts));
     });
-    const lit = p > 0.62;
-    el.classList.toggle("iso-lit", lit);
 
     const c = part(p, 0.4, 0.62);
     corePlate.current?.setAttribute("transform", `scale(${c.toFixed(3)})`);
@@ -315,8 +276,6 @@ export const Connect = () => {
     const z = 40 + 220 * up;
     lift.current?.setAttribute("transform", `translate(0 ${(-z).toFixed(1)}) scale(${(0.25 + 0.87 * up).toFixed(3)})`);
     lift.current?.setAttribute("opacity", part(p, 0.68, 0.76).toFixed(2));
-    posts.current?.setAttribute("d", [[-20, 20], [20, 20], [20, -20]].map(([a, b]) => line([iso(a, b, 34), iso(a * (1 + 3 * up), b * (1 + 2.4 * up), z)])).join(""));
-    posts.current?.setAttribute("opacity", part(p, 0.7, 0.8).toFixed(2));
     setStage(p < 0.3 ? 0 : p < 0.7 ? 1 : 2);
   }, []);
   useScrollProgress(wrap, "pin", draw);
@@ -330,9 +289,9 @@ export const Connect = () => {
           <svg
             ref={svg}
             viewBox="-450 -385 900 700"
-            className="iso-lit absolute inset-0 h-full w-full"
+            className="absolute inset-0 h-full w-full"
             role="img"
-            aria-label={`Servers, databases, networks, machines, cameras, sites, apps and old software start as separate islands joined by tangled cables. They slide together into one board, and a finished ${OUTCOMES[pick].name.toLowerCase()} rises from the middle.`}
+            aria-label={`Servers, databases, networks, machines, cameras, sites, apps and old software start as separate islands. They slide together into one board, and a finished ${OUTCOMES[pick].name.toLowerCase()} rises from the middle.`}
           >
             <g ref={view} transform="translate(0 100) scale(1.2)">
             <g ref={corePlate}>
@@ -342,12 +301,6 @@ export const Connect = () => {
               <g key={t.name} ref={(e) => (plates.current[k] = e)} transform={`translate(${iso(t.at[0] * T, t.at[1] * T).join(" ")})`}>
                 <Box w={T} d={T} h={PLATE} tone="deep" />
               </g>
-            ))}
-            {THINGS.map((t, k) => (
-              <path key={t.name} ref={(e) => (cables.current[k] = e)} d={line(TIDY[k].map(([a, b]) => iso(a, b, PLATE)))} className={`iso-cable ${k === 3 ? "iso-lead" : ""}`} fill="none" strokeLinejoin="round" strokeLinecap="round" />
-            ))}
-            {THINGS.map((t, k) => (
-              <path key={t.name} d={line(TIDY[k].map(([a, b]) => iso(a, b, PLATE)))} className="iso-pulse" fill="none" strokeLinecap="round" pathLength={100} style={{ animationDelay: `${-k * 0.37}s` }} />
             ))}
             {THINGS.map((t, k) => (
               <g key={t.name}>
@@ -371,7 +324,6 @@ export const Connect = () => {
                 {t.name}
               </text>
             ))}
-            <path ref={posts} fill="none" stroke="hsl(var(--signal))" strokeWidth={2.5} strokeDasharray="1 7" strokeLinecap="round" d={line([iso(-20, 20, 34), iso(-80, 68, 260)])} />
             <g ref={lift} transform="translate(0 -260) scale(1.12)">
               <g key={pick} className="iso-rise">
                 {OUTCOMES[pick].art}
